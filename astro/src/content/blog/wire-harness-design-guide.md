@@ -1,14 +1,20 @@
 ---
-title: "Wire Harness Design: 10 Critical Factors for Manufacturing Success"
-description: "Learn the essential considerations for designing wire harnesses that are manufacturable, reliable, and cost-effective. From connector selection to testing requirements."
+title: "Wire Harness Design Guide and From-To List Template"
+description: "Download a blank CSV wire list and review ten harness design decisions, from connector and wire selection to branch lengths, test records and revision control."
 pubDate: 2025-01-10
 category: Design & Engineering
 heroImage: /images/blog/blog-wire-harness-design.webp
 ---
 
-## Introduction
+<div class="leading-relaxed text-text-secondary [&_h2]:mt-12 [&_h2]:mb-5 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-text-primary [&_h3]:mt-7 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-text-primary [&_p]:mb-4 [&_strong]:text-text-primary [&_ol]:list-decimal [&_ul]:list-disc [&_ol]:pl-6 [&_ul]:pl-6 [&_li]:mb-2 [&_ol]:mb-5 [&_ul]:mb-5 [&_a]:text-accent-cyan [&_a]:underline [&_a]:underline-offset-4">
 
-Designing a wire harness that transitions smoothly from prototype to production requires careful consideration of multiple factors. Drawing from our 15+ years of manufacturing experience, we've identified the critical elements that separate successful designs from those that face costly revisions and delays.
+A harness drawing shows how the cable fits. A from-to list tells the assembler where each wire starts and ends. Use one row per wire segment and keep the wire list on the same revision as the drawing.
+
+<div class="my-8 border border-accent-cyan/40 bg-bg-secondary p-5 md:p-7">
+  <strong class="block text-xl text-text-primary mb-2">Wire harness from-to list template</strong>
+  <div class="mb-5">18 blank fields for endpoints, wire IDs, contacts, lengths, tolerances and markers. Open the CSV in Excel or your preferred spreadsheet editor.</div>
+  <a id="wire-list" class="inline-block scroll-mt-32 bg-accent-cyan px-5 py-3 font-bold !text-bg-primary !no-underline hover:bg-accent-green" href="/downloads/trycay-wire-list.csv" download="trycay-wire-list.csv">Download wire list (CSV)</a>
+</div>
 
 ## 1. Connector Selection
 
@@ -20,23 +26,17 @@ While proprietary connectors offer unique features, industry-standard families l
 - Proven reliability
 
 ### Current and Voltage Requirements
-Always design with margin:
-- **Current**: Use at least 125% of maximum expected current
-- **Voltage**: Account for voltage spikes and transients
-- **Derating**: High-temperature environments require additional derating
+Record the operating conditions and identify the limits for the complete wire, contact and housing combination. Include transients and temperature conditions in the engineering review.
 
 ## 2. Wire Gauge Selection
 
-### Current-Carrying Capacity
-Refer to IPC-2152 standards for current capacity:
-- **24 AWG**: Up to 1.5A (typical)
-- **22 AWG**: Up to 2.5A
-- **20 AWG**: Up to 4A
+### Conductor size and insulation diameter
 
-### Mechanical Considerations
-- Smaller gauges are more flexible but harder to terminate
-- Larger gauges carry more current but reduce flexibility
-- Stranded wire preferred over solid for flexibility
+Use the [AWG to mm and mm² chart](/technical-resources/wire-gauge-chart/) for nominal solid conductor dimensions. For stranded wire, obtain the actual construction and finished outside diameter from the wire data sheet. Check both against the terminal specification.
+
+### Electrical requirements
+
+Document the circuit load, run length, ambient temperature, bundling and permitted voltage drop for engineering review. Use the applicable wire, terminal and equipment specifications for the intended installation. A gauge conversion alone cannot establish a safe operating current.
 
 ## 3. Cable Length and Routing
 
@@ -129,6 +129,17 @@ Design includes:
 
 ## 9. Documentation
 
+### How to fill in the from-to list
+
+<a class="inline-block my-3 border border-accent-cyan px-4 py-2 font-bold !no-underline hover:bg-accent-cyan/10" href="/downloads/trycay-wire-list.csv" download="trycay-wire-list.csv">Download the blank wire list (CSV)</a>
+
+1. Set connector, cavity and wire ID columns to text before importing so leading zeros survive. Identify both ends, including the terminal strip level where applicable.
+2. For a splice, use its reference as the end of one segment and the start of each outgoing segment. Give each segment a unique wire ID.
+3. Specify the contact at each end, wire construction, gauge, color and marker text. Identify whether length means cut length or finished length. Mark the measurement points on the drawing.
+4. Compare the list with the connector views and approved schematic. Identify spare cavities on the pin map and resolve duplicate IDs or missing endpoints before release.
+
+For a cabinet build, see [PLC terminal mapping and breakout dimensions](/applications/industrial-control/). Include the wire list in the [first sample inspection](/blog/quality-testing-guide/).
+
 ### Essential Documents
 - Assembly drawings with dimensions
 - Bill of Materials (BOM) with approved vendors
@@ -205,3 +216,5 @@ Successful wire harness design requires balancing electrical requirements, mecha
 - Plan for documentation and change control
 
 For assistance with your wire harness design, contact our engineering team for a free design review.
+
+</div>
