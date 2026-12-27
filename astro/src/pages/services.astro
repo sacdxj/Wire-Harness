@@ -9,8 +9,8 @@ const breadcrumbItems = [
 ---
 
 <MainLayout
-  title="Services & Capabilities | Custom Wire Harness Solutions"
-  description="Complete wire harness manufacturing services - custom design, rapid prototyping, volume production, and assembly. JST/Molex/TE compatible specialists."
+  title="Prototype Wire Harness & Custom Cable Assembly Services"
+  description="Prepare a prototype wire harness for review. Get the wire list template, define first-sample checks and specify quantities for a small batch or repeat build."
   keywords="wire harness services, custom wire harness manufacturing, rapid prototyping, wire harness design, volume production, wire harness assembly, wire harness testing, Trycay services"
 >
   <!-- Services Schema -->
@@ -50,7 +50,7 @@ const breadcrumbItems = [
             "itemOffered": {
               "@type": "Service",
               "name": "Rapid Prototyping",
-              "description": "Fast-turn prototyping with 48-hour turnaround, manual assembly for complex configurations, quick design iterations, and full testing"
+              "description": "Prototype wire harness assembly for design verification, fit checks and electrical testing"
             }
           },
           {
@@ -88,11 +88,34 @@ const breadcrumbItems = [
     <div class="max-w-4xl mx-auto">
       <div class="mb-12">
         <p class="font-mono text-xs text-accent-cyan uppercase tracking-widest mb-4">Our Services</p>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Wire Harness Solutions</h1>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Prototype Wire Harness &amp; Custom Cable Assembly Services</h1>
         <p class="text-lg text-text-secondary leading-relaxed">
-          From concept to production, we provide comprehensive wire harness manufacturing services tailored to your specific requirements. Our expertise spans connector selection, custom design, rapid prototyping, and high-volume production.
+          A bench sample can confirm a pinout and still fall short when routed inside a cabinet. Tell us where the harness will fit, which dimensions matter and how many assemblies you need for each build.
         </p>
       </div>
+
+      <section id="prototype" class="scroll-mt-28 border border-border bg-bg-secondary p-5 md:p-8 mb-12" aria-labelledby="prototype-heading">
+        <h2 id="prototype-heading" class="font-bold text-2xl mb-5">What should I send for a wire harness prototype?</h2>
+        <dl class="space-y-5 leading-relaxed">
+          <div>
+            <dt class="font-bold mb-1">Drawing and parts list</dt>
+            <dd class="text-text-secondary">Mark the connector view, branch points and length tolerances. List housing and contact part numbers, wire gauge and insulation. Flag any parts that require approval before substitution.</dd>
+          </div>
+          <div>
+            <dt class="font-bold mb-1">From-to wire list</dt>
+            <dd class="text-text-secondary">Use the same revision as the drawing. Give each wire a unique ID and show both endpoints. For example, wire W01 runs from J1 cavity 03 to J2 cavity 07. Specify which face of each connector the drawing shows.</dd>
+          </div>
+          <div>
+            <dt class="font-bold mb-1">First-sample checks</dt>
+            <dd class="text-text-secondary">Name the mating parts and the fixture or enclosure used for the fit check. Identify the circuits to test and the dimensions to record. Agree on the <a class="text-accent-cyan underline underline-offset-4" href="/blog/quality-testing-guide/">inspection records</a> you need with the sample.</dd>
+          </div>
+        </dl>
+        <a class="inline-block mt-6 text-accent-cyan underline underline-offset-4 font-bold" href="/blog/wire-harness-design-guide/#wire-list">Get the wire list template and instructions →</a>
+        <div class="border-t border-border mt-7 pt-6">
+          <h3 class="text-xl font-bold mb-3">From a prototype to a small batch</h3>
+          <p class="text-text-secondary leading-relaxed">List the sample quantity, pilot lot and expected repeat orders separately. If you move a branch after fitting the sample, update the drawing and wire list before approving the next build. Ask for the minimum quantity and lead time for each stage once parts availability is known.</p>
+        </div>
+      </section>
 
       <!-- Services Grid -->
       <div class="space-y-8 mb-16">
@@ -158,11 +181,11 @@ const breadcrumbItems = [
               </div>
               <div class="flex-1">
                 <h2 class="text-xl font-bold mb-3">Rapid Prototyping</h2>
-                <p class="text-text-secondary mb-4">Fast-turn prototyping for design validation and testing.</p>
+                <p class="text-text-secondary mb-4">Check fit and function before placing a production order.</p>
                 <ul class="space-y-2 text-sm text-text-secondary">
                   <li class="flex items-start gap-2">
                     <span class="text-accent-cyan">▸</span>
-                    <span>48-hour prototype turnaround</span>
+                    <span>Prototype schedule based on parts availability and test requirements</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="text-accent-cyan">▸</span>
@@ -305,7 +328,7 @@ const breadcrumbItems = [
       <!-- CTA -->
       <div class="bg-bg-secondary border border-accent-cyan p-8 text-center">
         <h2 class="text-2xl font-bold mb-4">Need a Custom Solution?</h2>
-        <p class="text-text-secondary mb-6">Share your requirements and we'll provide a comprehensive proposal within 24 hours.</p>
+        <p class="text-text-secondary mb-6">Share the drawing revision, sample quantity and target date for your first build.</p>
         <a href="/contact/" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
           Request Quote
         </a>
