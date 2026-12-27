@@ -4,22 +4,15 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 
 const breadcrumbItems = [
   { name: 'Home', href: '/' },
-  { name: 'Products', href: '/products' },
-  { name: 'Wire to Board Cable Assembly', href: '/products/wire-to-board-cable-assembly' }
+  { name: 'Products', href: '/products/' },
+  { name: 'Wire-to-Board Cable Assemblies', href: '/products/wire-to-board-cable-assembly/' }
 ];
 
-const connectorSeries = [
-  { brand: 'JST Compatible', series: 'PH, XH, VH, EH', pitch: '2.0-3.96mm', current: '2-7A' },
-  { brand: 'Molex Compatible', series: 'KK 254, Micro-Fit 3.0, Mini-Fit', pitch: '2.54-4.2mm', current: '3-9A' },
-  { brand: 'DuPont Compatible', series: '2.54mm standard', pitch: '2.54mm', current: '3A' },
-  { brand: 'Custom Headers', series: 'Pin headers, Box headers', pitch: 'Custom', current: 'Spec' }
-];
-
-const wireOptions = [
-  { type: 'UL1007', awg: '28-20', temp: '80°C', voltage: '300V' },
-  { type: 'UL1015', awg: '26-16', temp: '105°C', voltage: '600V' },
-  { type: 'Silicone', awg: '26-14', temp: '150°C', voltage: '600V' },
-  { type: 'XLPE', awg: '22-14', temp: '105°C', voltage: '600V' }
+const checks = [
+  { label: 'Board header', detail: 'Record the full part number, row count, positions per row and keying. Check the mating housing in the header drawing.' },
+  { label: 'Wire exit', detail: 'Compare a vertical header with a right-angle header. Allow space for the mated housing, cable bend and latch release inside the enclosure.' },
+  { label: 'Terminal and wire', detail: 'Check the conductor size and insulation outside diameter against the exact terminal. Two wires with the same AWG can have different outside diameters.' },
+  { label: 'Circuit conditions', detail: 'Identify the current per circuit, loaded positions, ambient temperature and voltage. Verify the operating limits for the complete connection with the component manufacturer.' }
 ];
 
 const applications = [
@@ -33,14 +26,14 @@ const applications = [
 ---
 
 <MainLayout
-  title="Wire to Board Cable Assembly | Custom Wire-to-Board Connector Manufacturer"
-  description="Factory-direct wire-to-board cable assemblies. Custom JST, Molex, DuPont compatible wire-to-board connectors. PCB mounting, header-to-wire assemblies. UL certified, 100% tested."
+  title="Wire-to-Board Connector Selection Guide & Cable Assemblies"
+  description="Match a PCB header to its housing, terminal and wire. Compare pitch, pin count and cable exit, then specify a custom wire-to-board cable assembly."
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "Wire to Board Cable Assembly",
-    "description": "Custom wire-to-board cable assemblies for PCB connections",
+    "name": "Custom Wire-to-Board Cable Assembly",
+    "description": "A cable assembly with a terminated wire end that mates with a PCB header, specified by housing, wire, pin map and finished length.",
     "brand": { "@type": "Brand", "name": "Trycay" },
     "manufacturer": { "@type": "Organization", "name": "Trycay" }
   })} />
@@ -52,43 +45,85 @@ const applications = [
     <div class="max-w-7xl mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <p class="font-mono text-xs text-accent-cyan uppercase tracking-widest mb-4">Wire-to-Board Assembly</p>
+          <p class="font-mono text-xs text-accent-cyan uppercase tracking-widest mb-4">Connector selection guide</p>
           <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Wire to Board Cable Assembly
+            Wire-to-Board Cable Assemblies
           </h1>
           <p class="text-lg text-text-secondary mb-8">
-            Custom wire-to-board cable assemblies manufactured to your specifications.
-            PCB connectors with pre-crimped wires for board mounting applications.
-            Support for JST, Molex, DuPont compatible series and custom headers.
-            UL-certified wire, 100% electrical testing.
+            Start with the header on your printed circuit board. Its mating drawing identifies the housing. The housing and wire together determine which crimp terminal fits. Trycay builds the cable to your pin map, length and end specifications.
           </p>
 
           <div class="flex flex-wrap gap-4">
-            <a href="/contact" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
-              Upload Drawing for Quote
+            <a href="/contact/" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
+              Request an Assembly Quote
             </a>
-            <a href="/oem-wire-cable-assembly-manufacturer" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-accent-cyan border border-accent-cyan hover:bg-accent-cyan/10 transition-all duration-300">
+            <a href="/oem-wire-cable-assembly-manufacturer/" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-accent-cyan border border-accent-cyan hover:bg-accent-cyan/10 transition-all duration-300">
               OEM Services
             </a>
           </div>
         </div>
 
-        <div class="bg-bg-tertiary border border-border p-8">
-          <h2 class="font-mono text-lg font-bold text-accent-cyan mb-6">Connector Series</h2>
-          <div class="space-y-3">
-            {connectorSeries.map(conn => (
-              <div class="border border-border p-3">
-                <div class="font-bold text-accent-cyan text-sm">{conn.brand}</div>
-                <div class="text-xs text-text-secondary">{conn.series}</div>
-                <div class="font-mono text-xs text-text-muted mt-1">{conn.pitch} | {conn.current}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <aside class="bg-bg-tertiary border border-border p-5 md:p-8">
+          <h2 class="text-xl font-bold mb-4">Which connection do you have?</h2>
+          <dl class="space-y-4 text-text-secondary leading-relaxed">
+            <div>
+              <dt class="text-accent-cyan font-bold">Cable to PCB</dt>
+              <dd>A housing on the wire end plugs into a board header. Use the selection guide below.</dd>
+            </div>
+            <div>
+              <dt class="text-accent-cyan font-bold">Cable to cable</dt>
+              <dd>Both halves terminate in wires. See <a href="/products/wire-to-wire-cable-assembly/" class="underline text-accent-cyan">wire-to-wire assemblies</a>.</dd>
+            </div>
+            <div>
+              <dt class="text-accent-cyan font-bold">PCB to PCB</dt>
+              <dd>Both halves mount directly on boards. Check the board-to-board mating pair and the spacing between boards.</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </div>
   </section>
 
+  <section class="px-4 pt-14">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold tracking-tight mb-6">Wire-to-board connector selection guide</h2>
+      <div class="grid md:grid-cols-2 gap-5">
+        {checks.map((check, i) => (
+          <div class="p-6 border border-border bg-bg-secondary">
+            <h3 class="text-lg font-bold mb-2"><span class="font-mono text-accent-cyan mr-3">0{i + 1}</span>{check.label}</h3>
+            <p class="text-text-secondary leading-relaxed">{check.detail}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 grid lg:grid-cols-2 gap-6 items-center">
+        <div>
+          <h2 class="font-bold text-2xl mb-4">What if the board header has no marking?</h2>
+          <p class="text-text-secondary leading-relaxed mb-4">
+            Count every position in a single row, including unused cavities. Measure the distance between the first and last centers and divide by the number of gaps. For a row of four, divide by three.
+          </p>
+          <p class="text-text-secondary leading-relaxed">
+            A 6.0 mm span suggests a 2.0 mm pitch. One candidate is the <a href="https://www.jst-mfg.com/product/index.php?lang=2&amp;series=199" class="text-accent-cyan underline">JST PH family</a>. Compare the housing profile, key and latch with the actual header drawing before ordering.
+          </p>
+        </div>
+        <figure class="border border-border p-5 bg-bg-secondary">
+          <p class="font-mono uppercase text-xs text-accent-cyan tracking-widest">Four positions · three gaps</p>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Four cavity centers at 2 millimeter intervals. First to last center measures 6 millimeters." class="block w-full max-w-md mx-auto">
+            <g stroke="currentColor" fill="none" class="text-accent-cyan" stroke-width="1.5">
+              <path d="M40 36V16H280V36 M40 55H280" stroke-dasharray="4 3" />
+              {[40,120,200,280].map((cx) => <circle cx={cx} cy="55" r="14" class="fill-bg-secondary" />)}
+              <path d="M40 75V90M120 75V90M40 83H120" />
+            </g>
+            <g text-anchor="middle" fill="currentColor" font-size="13">
+              <text x="160" y="33">6.0 mm</text>
+              {[40,120,200,280].map((x,i) => <text x={x} y="60">{i+1}</text>)}
+              <text x="80" y="104">2.0 mm</text>
+            </g>
+          </svg>
+          <figcaption class="text-sm text-text-secondary">Pitch is the distance between adjacent centers. Housing width also includes the side walls.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
   <!-- Applications -->
   <section class="px-4 py-16">
     <div class="max-w-7xl mx-auto">
@@ -110,35 +145,15 @@ const applications = [
     </div>
   </section>
 
-  <!-- Wire Options -->
   <section class="px-4 py-16 bg-bg-secondary border-y border-border">
     <div class="max-w-7xl mx-auto">
-      <div class="mb-12">
-        <h2 class="text-3xl font-bold tracking-tight">Wire Specifications</h2>
+      <h2 class="text-3xl font-bold tracking-tight mb-6">What should the cable drawing show?</h2>
+      <div class="grid md:grid-cols-3 gap-6 text-text-secondary leading-relaxed">
+        <div><h3 class="text-accent-cyan font-bold mb-2">End A · Board side</h3>Identify the installed header and mating housing. Mark pin 1 and label the drawing as a mating-face or wire-entry view.</div>
+        <div><h3 class="text-accent-cyan font-bold mb-2">Wire run</h3>List each circuit, wire style, gauge and color. Dimension the finished length between named reference points and give a tolerance.</div>
+        <div><h3 class="text-accent-cyan font-bold mb-2">End B · Device side</h3>Map each wire to its destination. Show the second housing, loose terminal or stripped end and identify empty cavities.</div>
       </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full">
-          <thead>
-            <tr class="border-b-2 border-border">
-              <th class="px-4 py-4 text-left font-mono text-sm text-accent-cyan uppercase">Wire Type</th>
-              <th class="px-4 py-4 text-left font-mono text-sm text-accent-cyan uppercase">AWG Range</th>
-              <th class="px-4 py-4 text-left font-mono text-sm text-accent-cyan uppercase">Temp Rating</th>
-              <th class="px-4 py-4 text-left font-mono text-sm text-accent-cyan uppercase">Voltage</th>
-            </tr>
-          </thead>
-          <tbody>
-            {wireOptions.map(wire => (
-              <tr class="border-b border-border hover:bg-bg-tertiary">
-                <td class="px-4 py-4 font-mono font-bold">{wire.type}</td>
-                <td class="px-4 py-4 font-mono">AWG {wire.awg}</td>
-                <td class="px-4 py-4 font-mono text-accent-cyan">{wire.temp}</td>
-                <td class="px-4 py-4 font-mono">{wire.voltage}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <p class="mt-6 text-text-secondary leading-relaxed">For a Molex interface, <a class="text-accent-cyan underline" href="/compatibility/molex-compatible/">compare PicoBlade and KK variants</a>. For a cabinet installation, check the <a class="text-accent-cyan underline" href="/applications/industrial-control/">PLC harness routing requirements</a>.</p>
       <p class="mt-6 text-text-secondary leading-relaxed">For an unmarked header, <a class="text-accent-cyan underline" href="/compatibility/jst-compatible/">compare JST PH, XH and EH spacing</a>. Use the <a class="text-accent-cyan underline" href="/blog/wire-harness-design-guide/">harness design checklist</a> to document pin orientation and routing.</p>
     </div>
   </section>
@@ -148,10 +163,10 @@ const applications = [
     <div class="max-w-4xl mx-auto">
       <h2 class="text-3xl md:text-4xl font-bold mb-6">Request Wire-to-Board Assembly Quote</h2>
       <p class="text-lg text-text-secondary mb-8">
-        Upload your PCB assembly drawing or specifications.
+      Share the board header number, end-to-end pin map, finished length and planned quantities. If the header is unknown, include a photo of the mating face and a dimensioned board drawing.
       </p>
-      <a href="/contact" class="inline-block px-10 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
-        Upload Drawing for Quote
+      <a href="/contact/" class="inline-block px-10 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
+        Request an Assembly Quote
       </a>
     </div>
   </section>
@@ -164,17 +179,17 @@ const applications = [
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a href="/products/pre-crimped-wire-assembly" class="group block bg-bg-secondary border border-border p-6 hover:border-accent-cyan transition-all">
+        <a href="/products/pre-crimped-wire-assembly/" class="group block bg-bg-secondary border border-border p-6 hover:border-accent-cyan transition-all">
           <h3 class="font-bold mb-2 group-hover:text-accent-cyan">Pre-Crimped Wire Assembly</h3>
           <p class="text-text-secondary text-sm">Wire leads with crimped terminals</p>
         </a>
 
-        <a href="/products/wire-to-wire-cable-assembly" class="group block bg-bg-secondary border border-border p-6 hover:border-accent-cyan transition-all">
+        <a href="/products/wire-to-wire-cable-assembly/" class="group block bg-bg-secondary border border-border p-6 hover:border-accent-cyan transition-all">
           <h3 class="font-bold mb-2 group-hover:text-accent-cyan">Wire-to-Wire Cable Assembly</h3>
           <p class="text-text-secondary text-sm">Male-to-female cable assemblies</p>
         </a>
 
-        <a href="/oem-wire-cable-assembly-manufacturer" class="group block bg-bg-secondary border border-border p-6 hover:border-accent-cyan transition-all">
+        <a href="/oem-wire-cable-assembly-manufacturer/" class="group block bg-bg-secondary border border-border p-6 hover:border-accent-cyan transition-all">
           <h3 class="font-bold mb-2 group-hover:text-accent-cyan">OEM Manufacturing</h3>
           <p class="text-text-secondary text-sm">B2B OEM services</p>
         </a>
