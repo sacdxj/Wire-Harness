@@ -10,40 +10,15 @@ const breadcrumbItems = [
 ---
 
 <MainLayout
-  title="Hirose Compatible Connectors | DF, FH, ZH Wire Assemblies"
-  description="Factory-direct Hirose compatible wire assemblies. DF, FH, ZH series equivalents for automotive and industrial applications. 30-50% cost savings."
+  title="Hirose DF13 vs DF11 vs DF14 Connector Identification"
+  description="Compare Hirose DF13, DF11 and DF14 pitch, rows and mating features. Learn how to measure a connector and check a replacement against the board header."
 >
-  <!-- Hirose Compatible Product Schema -->
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Hirose Compatible Wire Assemblies",
-    "description": "Factory-direct Hirose compatible wire assemblies including DF, FH, and ZH series for automotive and industrial applications",
-    "brand": {
-      "@type": "Brand",
-      "name": "Trycay"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "Trycay"
-    },
-    "offers": {
-      "@type": "Offer",
-      "availability": "https://schema.org/InStock",
-      "priceCurrency": "USD"
-    },
-    "additionalProperty": [
-      {
-        "@type": "PropertyValue",
-        "name": "Series",
-        "value": "DF, FH, ZH"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Applications",
-        "value": "Automotive, Industrial, Computer"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Hirose DF13 vs DF11 vs DF14 Connectors",
+    "url": "https://trycay.com/compatibility/hirose-compatible/",
+    "description": "A connector identification guide for comparing pitch, row count and mating features before choosing a cable assembly."
   })} />
 
   <Breadcrumb items={breadcrumbItems} />
@@ -52,70 +27,58 @@ const breadcrumbItems = [
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-12">
         <p class="font-mono text-xs text-accent-cyan uppercase tracking-widest mb-4">Connector Compatibility</p>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Hirose Compatible Connectors</h1>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Hirose DF13 vs DF11 vs DF14 Connectors</h1>
         <p class="text-lg text-text-secondary max-w-3xl mx-auto">
-          Hirose-compatible DF series and other popular connector families for automotive, industrial, and computer applications.
+          Start with the board header. DF13 and DF14 have a 1.25 mm pitch. DF11 uses a 2.0 mm pitch and two rows. Confirm the mating part number before choosing the wire-side housing.
         </p>
       </div>
 
-      <!-- DF Series Focus -->
-      <div class="bg-bg-secondary border border-accent-cyan p-8 mb-12">
-        <h2 class="text-2xl font-bold mb-4">DF Series Compatible</h2>
-        <p class="text-text-secondary mb-6">
-          The DF series is one of Hirose's most popular wire-to-board connector families, widely used in automotive and industrial applications.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div>
-            <div class="font-mono text-xs text-accent-amber uppercase tracking-wider mb-2">Pitch Options</div>
-            <div class="font-bold">1.5mm - 2.5mm</div>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-accent-amber uppercase tracking-wider mb-2">Current Rating</div>
-            <div class="font-bold">2-3A</div>
-          </div>
-          <div>
-            <div class="font-mono text-xs text-accent-amber uppercase tracking-wider mb-2">Voltage Rating</div>
-            <div class="font-bold">250V AC/DC</div>
-          </div>
+      <section class="mb-14" aria-labelledby="families">
+        <h2 id="families" class="text-2xl font-bold mb-5">Which Hirose connector is on the board?</h2>
+        <div class="grid gap-4 md:grid-cols-3">
+          {[
+            ['DF13', '1.25 mm', 'Count the rows, then check the socket and board header part numbers. Include empty cavities in your count.'],
+            ['DF11', '2.0 mm', 'Look for two rows. Record the number of positions in each row and the orientation of the board header.'],
+            ['DF14', '1.25 mm', 'Check the low-profile housing shape and the available space above the board. Compare the side view with the mating drawing.']
+          ].map(([family, pitch, detail]) => (
+            <div class="bg-bg-secondary border border-border p-6 flex flex-col">
+              <h3 class="text-xl font-bold">{family}</h3>
+              <p class="font-mono text-accent-cyan mt-2 mb-3">{pitch} pitch</p>
+              <p class="text-text-secondary leading-relaxed mb-5">{detail}</p>
+              <a href={'https://www.hirose.com/en/product/series/' + family} class="text-accent-cyan underline underline-offset-4 mt-auto">Hirose {family} specifications ↗</a>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      <!-- Applications -->
-      <div class="mb-12">
-        <h2 class="text-2xl font-bold mb-6">Applications</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="border border-border p-6">
-            <h3 class="font-bold mb-3">Automotive</h3>
-            <ul class="space-y-2 text-sm text-text-secondary">
-              <li>• ECU connections</li>
-              <li>• Sensor harnesses</li>
-              <li>• Interior electronics</li>
-            </ul>
-          </div>
-          <div class="border border-border p-6">
-            <h3 class="font-bold mb-3">Industrial</h3>
-            <ul class="space-y-2 text-sm text-text-secondary">
-              <li>• Factory automation</li>
-              <li>• Control systems</li>
-              <li>• PLC I/O</li>
-            </ul>
-          </div>
-          <div class="border border-border p-6">
-            <h3 class="font-bold mb-3">Computer</h3>
-            <ul class="space-y-2 text-sm text-text-secondary">
-              <li>• Power supplies</li>
-              <li>• Motherboard headers</li>
-              <li>• Internal cabling</li>
-            </ul>
-          </div>
+      <section id="measure" class="scroll-mt-28 mb-14 border-l-2 border-accent-cyan bg-bg-secondary p-6 md:p-8">
+        <h2 class="text-2xl font-bold mb-4">How do I measure a four-position row?</h2>
+        <p class="text-text-secondary leading-relaxed">Measure from the center of the first cavity to the center of the fourth in the same row. Four positions have three intervals. Divide that span by three to get the pitch.</p>
+        <div class="my-6 grid gap-5 sm:grid-cols-2">
+          {['3.75 mm ÷ 3 = 1.25 mm', '6.00 mm ÷ 3 = 2.00 mm'].map((example, i) => (
+            <div class="p-4 border border-border bg-bg-primary">
+              <div aria-hidden="true" class={'relative flex justify-between my-4 items-center ' + (i === 0 ? 'w-[62.5%]' : 'w-full')}>
+                <div class="absolute inset-x-1 border-t border-dashed border-accent-cyan"></div>
+                {[1, 2, 3, 4].map(() => <span class="z-10 h-3 w-3 bg-accent-cyan rounded-full"></span>)}
+              </div>
+              <p class="font-mono text-sm">{example}</p>
+            </div>
+          ))}
         </div>
-      </div>
+        <p class="text-sm text-text-secondary">Illustrative center spacing in one row. Use the actual dimensions on the drawing for a fit check.</p>
+      </section>
+
+      <section class="mb-14 max-w-4xl">
+        <h2 class="text-2xl font-bold mb-4">Can a 1.25 mm cable replace a DF13 assembly?</h2>
+        <p class="text-text-secondary leading-relaxed mb-4">Pitch alone cannot confirm a match. DF13 and DF14 both use 1.25 mm spacing. If the other end is JST GH, specify it separately. Check the housing profile, keying, contact system and cable exit for each end against its own mating part.</p>
+        <p class="text-text-secondary leading-relaxed">For an unidentified cable, include straight-on and side photos with a scale, the board reference and a view of pin 1. Use the <a class="text-accent-cyan underline underline-offset-4" href="/products/wire-to-board-cable-assembly/">wire-to-board selection guide</a> to check cable clearance. Mark each circuit on a <a class="text-accent-cyan underline underline-offset-4" href="/blog/wire-harness-design-guide/#wire-list">from-to wire list</a> before ordering a sample.</p>
+      </section>
 
       <!-- CTA -->
       <section class="text-center">
         <h2 class="text-2xl font-bold mb-4">Need Hirose Compatible Assemblies?</h2>
         <p class="text-text-secondary mb-6 max-w-2xl mx-auto">
-          Share your Hirose part numbers and we'll provide compatible alternatives with competitive pricing.
+          Include the mating part number, populated positions and wire lengths. Mark any original parts required by your bill of materials.
         </p>
         <a href="/products/hirose-compatible-wire-assembly/" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
           View Hirose Compatible Products
