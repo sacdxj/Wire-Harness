@@ -9,467 +9,90 @@ const breadcrumbItems = [
 ---
 
 <MainLayout
-  title="JST Compatible Cable Assembly | PH vs XH vs EH Comparison Guide"
-  description="JST compatible terminal wire assemblies at factory-direct prices. PH, XH, EH, VH, ZH series equivalents. Compare connectors and find the right solution. 48-hour sampling, volume production."
+  title="JST PH vs XH vs EH Connector Identification Guide"
+  description="Compare JST PH, XH and EH by pitch, four-position housing number and pin spacing. See how to measure a connector and find the correct dimension drawing."
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "JST Compatible Cable Assembly",
-    "description": "Cost-effective JST-compatible wire harness assemblies. PH, XH, EH series comparison guide. Pre-crimped wire leads and factory-direct alternatives.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Trycay"
-    },
-    "keywords": "JST PH vs XH, JST EH comparison, JST compatible wire assembly, JST replacement connector, China JST alternative",
-    "offers": {
-      "@type": "Offer",
-      "availability": "https://schema.org/InStock",
-      "priceCurrency": "USD"
-    }
+    "@type": "WebPage",
+    "name": "JST PH vs XH vs EH Connector Identification Guide",
+    "description": "Compare JST PH, XH and EH by pitch, four-position housing number and pin spacing. See how to measure a connector and find the correct dimension drawing.",
+    "url": "https://trycay.com/compatibility/jst-compatible/"
   })} />
 
   <Breadcrumb items={breadcrumbItems} />
 
   <section class="px-4 py-16">
     <div class="max-w-5xl mx-auto">
-      <div class="mb-12">
-        <p class="font-mono text-xs text-accent-cyan uppercase tracking-widest mb-4">Connector Compatibility</p>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-          JST Compatible Cable Assembly</span>
-        </h1>
+      <section class="mb-12">
+        <p class="font-mono text-xs text-accent-cyan uppercase tracking-widest mb-4">Connector compatibility</p>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">JST PH vs XH vs EH connectors</h1>
         <p class="text-xl text-text-secondary leading-relaxed">
-          Full range of JST-compatible terminal wire assemblies offering the same quality and reliability as genuine JST connectors at significantly lower cost. Direct from our ISO 9001 certified factory.
+          JST PH has a 2.0 mm pitch. XH and EH both have a 2.5 mm pitch. To tell those two apart, match the housing and its board header to the drawings for the exact part numbers.
         </p>
-
-        <!-- Disclaimer -->
-        <div class="mb-8 p-4 bg-accent-amber/10 border border-accent-amber/30">
-          <p class="font-mono text-xs text-accent-amber">
-            <strong>Compatibility Notice:</strong> These are JST-compatible cable assemblies manufactured by Trycay.
-            We are <strong>not affiliated with, authorized by, or using original JST components</strong>.
-            All assemblies are produced to meet JST series specifications and are fully compatible with JST connectors.
-          </p>
-        </div>
-      </div>
-
-      <!-- Why Choose Compatible -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">Why Choose JST Compatible Solutions?</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="font-mono text-3xl font-bold text-accent-green mb-2">30-50%</div>
-            <div class="font-bold mb-2">Cost Savings</div>
-            <p class="text-text-secondary text-sm">Significant cost reduction without compromising quality or performance.</p>
-          </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="font-mono text-3xl font-bold text-accent-green mb-2">100%</div>
-            <div class="font-bold mb-2">Compatibility</div>
-            <p class="text-text-secondary text-sm">Fully compatible with existing JST housings, headers, and applications.</p>
-          </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="font-mono text-3xl font-bold text-accent-green mb-2">48h</div>
-            <div class="font-bold mb-2">Quick Delivery</div>
-            <p class="text-text-secondary text-sm">Rapid prototyping and production from our dedicated manufacturing facility.</p>
-          </div>
-        </div>
       </section>
 
-      <!-- JST Series Comparison -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">JST PH vs XH vs EH: Series Comparison Guide</h2>
-        <p class="text-text-secondary mb-6">Understanding the differences between JST series helps you select the right connector for your application. Our compatible assemblies work with all three series.</p>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-border">
-                <th class="text-left py-3 px-4 font-bold">Specification</th>
-                <th class="text-center py-3 px-4 font-bold text-accent-cyan">PH Series</th>
-                <th class="text-center py-3 px-4 font-bold">XH Series</th>
-                <th class="text-center py-3 px-4 font-bold">EH Series</th>
-              </tr>
-            </thead>
-            <tbody class="text-text-secondary">
-              <tr class="border-b border-border/50">
-                <td class="py-3 px-4 font-medium">Pitch</td>
-                <td class="text-center py-3 px-4">2.0mm</td>
-                <td class="text-center py-3 px-4">2.5mm</td>
-                <td class="text-center py-3 px-4">2.5mm</td>
-              </tr>
-              <tr class="border-b border-border/50 bg-bg-secondary/50">
-                <td class="py-3 px-4 font-medium">Current Rating</td>
-                <td class="text-center py-3 px-4">2A</td>
-                <td class="text-center py-3 px-4">3A</td>
-                <td class="text-center py-3 px-4">3A</td>
-              </tr>
-              <tr class="border-b border-border/50">
-                <td class="py-3 px-4 font-medium">Voltage Rating</td>
-                <td class="text-center py-3 px-4">100V</td>
-                <td class="text-center py-3 px-4">250V</td>
-                <td class="text-center py-3 px-4">250V</td>
-              </tr>
-              <tr class="border-b border-border/50 bg-bg-secondary/50">
-                <td class="py-3 px-4 font-medium">Wire Gauge</td>
-                <td class="text-center py-3 px-4">AWG 28-22</td>
-                <td class="text-center py-3 px-4">AWG 26-20</td>
-                <td class="text-center py-3 px-4">AWG 26-20</td>
-              </tr>
-              <tr class="border-b border-border/50">
-                <td class="py-3 px-4 font-medium">Positions</td>
-                <td class="text-center py-3 px-4">2-15</td>
-                <td class="text-center py-3 px-4">2-15</td>
-                <td class="text-center py-3 px-4">2-15</td>
-              </tr>
-              <tr class="border-b border-border/50 bg-bg-secondary/50">
-                <td class="py-3 px-4 font-medium">Lock Type</td>
-                <td class="text-center py-3 px-4">Friction Lock</td>
-                <td class="text-center py-3 px-4">Positive Lock</td>
-                <td class="text-center py-3 px-4">Ejector (Tool-free)</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-medium">Best For</td>
-                <td class="text-center py-3 px-4">High-density, compact devices</td>
-                <td class="text-center py-3 px-4">Industrial, LED lighting</td>
-                <td class="text-center py-3 px-4">Frequent mating cycles</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="mt-6 p-4 bg-accent-cyan/10 border border-accent-cyan/30">
-          <p class="text-sm text-text-secondary">
-            <strong>Pro Tip:</strong> PH series (2.0mm pitch) is the most popular for consumer electronics due to its compact size.
-            XH series (2.5mm) offers higher voltage rating for industrial applications.
-            Choose EH series if your application requires frequent connector mating.
-          </p>
-        </div>
-      </section>
-
-      <!-- JST Series Overview -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">Available JST Series Equivalents</h2>
-        <div class="space-y-6">
-          <!-- PH Series -->
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="flex items-start gap-6">
-              <div class="w-16 h-16 bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center flex-shrink-0">
-                <span class="font-mono text-2xl font-bold text-accent-cyan">PH</span>
-              </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold mb-2">PH Series - 2.0mm Pitch</h3>
-                <p class="text-text-secondary text-sm mb-4">Ultra-compact wire-to-board connectors for high-density applications. Friction lock design ensures secure connections.</p>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Pitch</div>
-                    <div class="font-bold">2.0mm</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Positions</div>
-                    <div class="font-bold">2-15</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Voltage</div>
-                    <div class="font-bold">100V</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Current</div>
-                    <div class="font-bold">2A</div>
-                  </div>
-                </div>
-                <div class="flex gap-2">
-                  <a href="/blog/jst-ph-series-guide/" class="font-mono text-xs text-accent-cyan hover:text-accent-green transition">Read the PH Series Guide →</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- XH Series -->
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="flex items-start gap-6">
-              <div class="w-16 h-16 bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center flex-shrink-0">
-                <span class="font-mono text-2xl font-bold text-accent-cyan">XH</span>
-              </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold mb-2">XH Series - 2.5mm Pitch</h3>
-                <p class="text-text-secondary text-sm mb-4">Positive locking mechanism for secure connections. Widely used in industrial and LED applications.</p>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Pitch</div>
-                    <div class="font-bold">2.5mm</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Positions</div>
-                    <div class="font-bold">2-15</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Voltage</div>
-                    <div class="font-bold">250V</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Current</div>
-                    <div class="font-bold">3A</div>
-                  </div>
-                </div>
-                <div class="flex gap-2">
-                  <a href="/products/jst-compatible-wire-assembly/" class="font-mono text-xs text-accent-cyan hover:text-accent-green transition">View JST Assemblies Including XH →</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- EH Series -->
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="flex items-start gap-6">
-              <div class="w-16 h-16 bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center flex-shrink-0">
-                <span class="font-mono text-2xl font-bold text-accent-cyan">EH</span>
-              </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold mb-2">EH Series - 2.5mm Pitch with Ejector</h3>
-                <p class="text-text-secondary text-sm mb-4">Ejector design enables tool-free disconnect. Ideal for applications requiring frequent maintenance.</p>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Pitch</div>
-                    <div class="font-bold">2.5mm</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Positions</div>
-                    <div class="font-bold">2-15</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Voltage</div>
-                    <div class="font-bold">250V</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Current</div>
-                    <div class="font-bold">3A</div>
-                  </div>
-                </div>
-                <div class="flex gap-2">
-                  <span class="font-mono text-xs px-2 py-1 bg-accent-amber/10 border border-accent-amber/30 text-accent-amber">Tool-Free Disconnect</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- VH Series -->
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="flex items-start gap-6">
-              <div class="w-16 h-16 bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center flex-shrink-0">
-                <span class="font-mono text-2xl font-bold text-accent-cyan">VH</span>
-              </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold mb-2">VH Series - 3.96mm Pitch</h3>
-                <p class="text-text-secondary text-sm mb-4">Higher power capacity connectors for power delivery applications. Robust locking mechanism.</p>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Pitch</div>
-                    <div class="font-bold">3.96mm</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Positions</div>
-                    <div class="font-bold">2-12</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Voltage</div>
-                    <div class="font-bold">250V</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Current</div>
-                    <div class="font-bold">7A</div>
-                  </div>
-                </div>
-                <div class="flex gap-2">
-                  <span class="font-mono text-xs px-2 py-1 bg-accent-amber/10 border border-accent-amber/30 text-accent-amber">High Current</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ZH Series -->
-          <div class="bg-bg-secondary border border-border p-6">
-            <div class="flex items-start gap-6">
-              <div class="w-16 h-16 bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center flex-shrink-0">
-                <span class="font-mono text-2xl font-bold text-accent-cyan">ZH</span>
-              </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold mb-2">ZH Series - 1.5mm Miniature Pitch</h3>
-                <p class="text-text-secondary text-sm mb-4">Ultra-fine pitch for compact applications. Positive locking ensures reliable connections.</p>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Pitch</div>
-                    <div class="font-bold">1.5mm</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Positions</div>
-                    <div class="font-bold">2-15</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Voltage</div>
-                    <div class="font-bold">100V</div>
-                  </div>
-                  <div>
-                    <div class="font-mono text-xs text-text-muted uppercase">Current</div>
-                    <div class="font-bold">1A</div>
-                  </div>
-                </div>
-                <div class="flex gap-2">
-                  <span class="font-mono text-xs px-2 py-1 bg-accent-amber/10 border border-accent-amber/30 text-accent-amber">Ultra-Compact</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Pre-Crimped Wire Assembly -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">JST PH Pre-Crimped Wire Assembly</h2>
-        <p class="text-text-secondary mb-6">
-          We offer ready-made JST PH pre-crimped wire leads for rapid prototyping and production. Each wire is precisely crimped to JST PH terminal specifications, ensuring reliable connections every time.
+      <section class="mb-12" aria-labelledby="pitch">
+        <h2 id="pitch" class="text-2xl font-bold mb-4">How do I measure the pitch on a four-position connector?</h2>
+        <p class="text-text-secondary leading-relaxed mb-6">
+          Measure from the center of the first cavity to the center of the last in the same row. Four positions span three gaps, even if one cavity is empty. Divide the measurement by three. Measuring the outside of the plastic housing includes the side walls and gives a different dimension.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3">Custom Length</h3>
-            <p class="text-text-secondary text-sm">Any wire length from 10mm to 500mm. Specify your exact requirements.</p>
+        <div class="grid sm:grid-cols-3 gap-4 mb-6">
+          <div class="bg-bg-secondary border border-border p-5">
+            <h3 class="font-bold mb-2">PH · 2.0 mm</h3>
+            <p class="mb-3">6.0 mm across three gaps</p>
+            <a class="text-accent-cyan underline" href="https://www.jst-mfg.com/product/index.php?lang=2&amp;series=199">JST PH drawings for PHR-4</a>
           </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3">AWG Options</h3>
-            <p class="text-text-secondary text-sm">Available in AWG 28, 26, 24, 22. Tin-plated copper for optimal conductivity.</p>
+          <div class="bg-bg-secondary border border-border p-5">
+            <h3 class="font-bold mb-2">XH · 2.5 mm</h3>
+            <p class="mb-3">7.5 mm across three gaps</p>
+            <a class="text-accent-cyan underline" href="https://www.jst-mfg.com/product/index.php?lang=2&amp;series=277">JST XH drawings for XHP-4</a>
           </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3">100% Tested</h3>
-            <p class="text-text-secondary text-sm">Every pre-crimped lead undergoes continuity testing and pull force verification.</p>
-          </div>
-        </div>
-        <div class="mt-6 text-center">
-          <a href="/products/pre-crimped-wire-assembly" class="inline-block px-6 py-3 font-mono text-sm border border-accent-cyan text-accent-cyan hover:bg-accent-cyan/10 transition">
-            View Pre-Crimped Products →
-          </a>
-        </div>
-      </section>
-
-      <!-- Quality Assurance -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">Quality You Can Trust</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="border-l-2 border-accent-cyan pl-6">
-            <h3 class="font-bold mb-2">Dimensional Compatibility</h3>
-            <p class="text-text-secondary text-sm">Precise dimensional control ensures our compatible connectors mate perfectly with existing JST housings and headers.</p>
-          </div>
-          <div class="border-l-2 border-accent-cyan pl-6">
-            <h3 class="font-bold mb-2">Material Quality</h3>
-            <p class="text-text-secondary text-sm">PA66, PBT, and other high-quality materials with UL94V-0 flame rating for safety and reliability.</p>
-          </div>
-          <div class="border-l-2 border-accent-cyan pl-6">
-            <h3 class="font-bold mb-2">Electrical Performance</h3>
-            <p class="text-text-secondary text-sm">Current and voltage ratings meet or exceed JST specifications for reliable power delivery.</p>
-          </div>
-          <div class="border-l-2 border-accent-cyan pl-6">
-            <h3 class="font-bold mb-2">Testing & Validation</h3>
-            <p class="text-text-secondary text-sm">100% continuity testing, pull testing, and inspection ensures consistent quality.</p>
+          <div class="bg-bg-secondary border border-border p-5">
+            <h3 class="font-bold mb-2">EH · 2.5 mm</h3>
+            <p class="mb-3">7.5 mm across three gaps</p>
+            <a class="text-accent-cyan underline" href="https://www.jst-mfg.com/product/index.php?lang=2&amp;series=58">JST EH drawings for EHR-4</a>
           </div>
         </div>
-      </section>
-
-      <!-- Product Range -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">Complete Product Range</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3">Receptacle Housings</h3>
-            <p class="text-text-secondary text-sm mb-3">Wire-side housings with friction lock or positive lock mechanisms.</p>
-            <ul class="space-y-1 text-xs text-text-muted font-mono">
-              <li>• PH/XH/EH/VH/ZH series</li>
-              <li>• 2-15 positions</li>
-              <li>• Various color options</li>
-            </ul>
-          </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3">PCB Headers</h3>
-            <p class="text-text-secondary text-sm mb-3">Through-hole and surface mount headers for PCB mounting.</p>
-            <ul class="space-y-1 text-xs text-text-muted font-mono">
-              <li>• THT and SMT options</li>
-              <li>• Vertical and right-angle</li>
-              <li>• Breakaway styles available</li>
-            </ul>
-          </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3">Crimp Terminals</h3>
-            <p class="text-text-secondary text-sm mb-3">Tin-plated copper terminals for reliable wire connections.</p>
-            <ul class="space-y-1 text-xs text-text-muted font-mono">
-              <li>• Various wire gauge ranges</li>
-              <li>• Bulk and reel packaging</li>
-              <li>• Crimp tooling available</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- China Alternatives -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">Why Choose China Connector Alternatives?</h2>
-        <p class="text-text-secondary mb-6">
-          As an experienced China-based manufacturer, we provide high-quality JST alternatives at factory-direct prices. Our compatible connectors are designed to meet or exceed original specifications.
+        <p class="text-text-secondary leading-relaxed">
+          For another position count, divide the center span by the number of gaps in that row. For housing width, installed height or PCB layout, open the drawing for the actual housing or header. The four-position examples above give the center span only.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3 flex items-center gap-2">
-              <span class="text-accent-green">✓</span> Original Brand Replacement
-            </h3>
-            <p class="text-text-secondary text-sm">
-              Our JST-compatible assemblies are perfect for cost reduction initiatives. Drop-in replacement with no design changes required.
-            </p>
-          </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3 flex items-center gap-2">
-              <span class="text-accent-green">✓</span> Full Traceability
-            </h3>
-            <p class="text-text-secondary text-sm">
-              ISO 9001:2015 certified manufacturing with complete material traceability and quality documentation.
-            </p>
-          </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3 flex items-center gap-2">
-              <span class="text-accent-green">✓</span> Fast Sampling
-            </h3>
-            <p class="text-text-secondary text-sm">
-              48-hour sample delivery for custom configurations. Get production-ready parts before committing to tooling.
-            </p>
-          </div>
-          <div class="bg-bg-secondary border border-border p-6">
-            <h3 class="font-bold mb-3 flex items-center gap-2">
-              <span class="text-accent-green">✓</span> Volume Production
-            </h3>
-            <p class="text-text-secondary text-sm">
-              5 million+ monthly capacity. Scalable production from prototypes to mass manufacturing.
-            </p>
-          </div>
-        </div>
       </section>
 
-      <!-- Applications -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-6">Applications Using JST Compatible Connectors</h2>
-        <div class="flex flex-wrap gap-3">
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">Consumer Electronics</span>
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">LED Lighting</span>
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">Industrial Controls</span>
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">Automotive Electronics</span>
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">Power Supplies</span>
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">Battery Management</span>
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">IoT Devices</span>
-          <span class="font-mono text-xs px-4 py-2 bg-bg-secondary border border-border text-text-secondary">Medical Equipment</span>
-        </div>
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold mb-4">XH or EH when both measure 2.5 mm?</h2>
+        <ol class="list-decimal pl-6 space-y-3 text-text-secondary leading-relaxed mb-6">
+          <li>Find the board header part number on the bill of materials. Check the mating housing listed for that header.</li>
+          <li>Compare the mating face, guides and locking profile with the housing drawing. Check that the drawing and your photo show the same side.</li>
+          <li>Verify the crimp terminal and wire size separately. If the only evidence is a 7.5 mm span, keep both series under consideration until you can confirm the header.</li>
+        </ol>
+        <p class="text-text-secondary leading-relaxed">
+          A different pitch can point to another family. Compare
+          <a class="text-accent-cyan underline" href="https://www.jst-mfg.com/product/index.php?lang=en&amp;series=287">ZH at 1.5 mm</a> or
+          <a class="text-accent-cyan underline" href="https://www.jst-mfg.com/product/index.php?lang=2&amp;series=262">VH at 3.96 mm</a>.
+        </p>
       </section>
 
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold mb-4">What belongs on the assembly drawing?</h2>
+        <p class="text-text-secondary leading-relaxed mb-4">
+          For a four-position cable with three wires, mark the empty cavity and the pin 1 viewing direction. Record the mating part, wire gauge, cut or finished length and the termination at the other end. Use the
+          <a href="/blog/wire-harness-design-guide/" class="text-accent-cyan underline">wire harness design checklist</a> to review the drawing.
+        </p>
+        <p class="text-text-secondary leading-relaxed mb-4">
+          <a href="/blog/jst-ph-series-guide/" class="text-accent-cyan underline">Read the PH Series Guide</a> for connector selection. If you need loose terminated leads for insertion into a housing, review
+          <a href="/products/pre-crimped-wire-assembly/" class="text-accent-cyan underline">pre-crimped wire options</a>.
+        </p>
+        <p class="text-sm text-text-secondary">Trycay is independent of JST. Original part numbers identify the mating interface. Confirm fit against the approved drawings and a sample before accepting a substitute.</p>
+      </section>
       <!-- CTA -->
       <section class="bg-bg-secondary border border-accent-cyan p-8 text-center">
-        <h2 class="text-2xl font-bold mb-4">Ready to Save on JST Compatible Cable Assembly?</h2>
+        <h2 class="text-2xl font-bold mb-4">Assembling a PH or XH cable?</h2>
         <p class="text-text-secondary mb-6 max-w-2xl mx-auto">
-          Get a competitive quote within 24 hours. Share your JST part numbers or specifications for cross-reference and pricing.
+          Review the housing, pinout and wire details for a JST-compatible harness.
         </p>
-        <a href="/products/jst-compatible-wire-assembly" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
-          View JST Compatible Products
+        <a href="/products/jst-compatible-wire-assembly/" class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300">
+          View JST Assemblies Including XH →
         </a>
       </section>
     </div>

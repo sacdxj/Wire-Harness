@@ -1,25 +1,32 @@
 ---
-title: "Quality Testing for Wire Harnesses: Essential Procedures"
-description: "Understanding the critical testing procedures that ensure wire harness reliability and performance. From electrical testing to mechanical verification."
+title: "Wire Harness Quality Inspection Checklist for First Samples"
+description: "Check a harness sample against the drawing, from connector and pinout to crimp records and continuity. Use the example inspection record to document issues."
 pubDate: 2025-01-05
 category: Quality & Testing
 heroImage: /images/blog/blog-quality-testing-guide.webp
 ---
 
-## Introduction
+## Wire harness inspection checklist
 
-Quality testing is the cornerstone of reliable wire harness manufacturing. A single faulty connection can cause complete system failure, leading to costly warranty claims, field failures, and damage to your brand reputation. This guide covers the essential testing procedures every wire harness should undergo.
+Start with the approved drawing and a sample ID. Record each result against a drawing note or an agreed inspection requirement. A missing requirement needs clarification before you can mark the item as passed.
 
-## The Cost of Poor Quality
+1. **Confirm the revision.** Match the sample label, drawing revision and bill of materials. Record any approved substitutions.
+2. **Check both ends.** Compare housing and terminal part numbers, connector orientation, keying and lock engagement with the drawing.
+3. **Trace each wire.** Mark the viewing side and pin 1 at each connector. Check wire gauge, color, occupied cavities and intentionally empty positions against the pin map.
+4. **Measure the branches.** Use the specified reference points for overall length, breakouts and sleeves. Record the actual measurements and tolerances.
+5. **Review the crimps.** Match the terminal and wire combination to the applicable specification. Review the [crimp inspection criteria](/technical-resources/crimp-quality-standards/) and the required measurement records.
+6. **Compare the electrical report with the pin map.** Check for missing connections and unexpected paths. Record the report ID and any exceptions before releasing the sample.
 
-Before diving into testing procedures, consider the impact of inadequate testing:
-- **Field Failure Costs**: 10x more expensive to fix in the field
-- **Warranty Claims**: Direct financial impact and brand damage
-- **Production Delays**: Rework and scrap costs
-- **Customer Dissatisfaction**: Loss of future business
+### Example inspection record
 
-Investment in proper testing always pays dividends.
+A four-position housing can have three wires and still match the drawing. If the drawing leaves cavity 3 empty, a wire in that position needs review even if all three wires show continuity.
 
+- **Sample and revision** — Record the sample ID, drawing number and revision.
+- **Requirement** — End A, cavity 3 empty, viewed from the mating face.
+- **Observation** — Cavity 3 occupied. Cavity 4 empty.
+- **Disposition** — Hold for pin map review. Attach a photo and record the correction and reinspection result.
+
+Use one record per discrepancy. The example illustrates a possible finding. Set acceptance limits from the approved documents for the particular assembly.
 ## Electrical Testing
 
 ### 1. Continuity Testing
@@ -33,7 +40,7 @@ Verifies that all intended electrical connections are complete and there are no 
 - **Manual Testing**: Used for low volumes or complex configurations
 
 #### Pass Criteria
-- Resistance below specified threshold (typically <1Ω for power circuits, <10Ω for signal)
+- Each path meets the resistance limit in the approved test specification
 - All circuits show continuity
 - No open circuits detected
 
@@ -48,10 +55,9 @@ Verifies that all intended electrical connections are complete and there are no 
 #### Purpose
 Ensures insulation between conductors and between conductors and shield/ground is adequate.
 
-#### Test Method
-- Apply DC voltage (typically 500V DC)
-- Measure resistance between circuits and ground
-- Verify minimum resistance (typically 100MΩ or higher)
+#### Records to review
+
+Check the required circuit pairs, test conditions and acceptance limit against the approved procedure. Record the measured values and the report ID.
 
 #### Common Issues
 - Contamination during assembly
@@ -64,22 +70,9 @@ Ensures insulation between conductors and between conductors and shield/ground i
 #### Purpose
 Verifies insulation can withstand overvoltage conditions without breakdown.
 
-#### Test Parameters
-- Voltage: Typically 500-1500V AC depending on application
-- Duration: 1-60 seconds
-- Current Limit: Typically 1-10mA maximum
+#### Review of the test report
 
-#### Applications Requiring Hi-Pot Testing
-- Medical equipment
-- Automotive applications
-- Industrial equipment
-- Safety-critical systems
-
-#### Safety Considerations
-- Test equipment must be properly grounded
-- Operators must be trained
-- Test area must be isolated
-- Emergency stop required
+Where the approved test plan requires dielectric testing, confirm the assembly revision, circuit grouping, specified limits and recorded result. Use the applicable qualified procedure for that assembly.
 
 ## Mechanical Testing
 
@@ -88,21 +81,9 @@ Verifies insulation can withstand overvoltage conditions without breakdown.
 #### Purpose
 Confirms crimp terminations meet pull-out force requirements.
 
-#### Test Method
-- Apply specified force to terminal
-- Hold for specified duration
-- Verify no pull-out or excessive deformation
+#### Evidence to review
 
-#### Typical Force Requirements
-- Small terminals (24-28 AWG): 3-5 lbs minimum
-- Medium terminals (18-22 AWG): 8-12 lbs minimum
-- Large terminals (10-16 AWG): 15-25 lbs minimum
-
-#### Implementation
-- 100% testing not practical
-- Statistical process control: Test sample from each batch
-- First article inspection: Test all connections
-- Process validation: Periodic sampling
+Match the measured pull force to the specification for the exact terminal, conductor and crimp combination. Record the sample count, failure mode and method used. Use the sampling plan agreed for the lot.
 
 ### 2. Mating Force Testing
 
@@ -124,16 +105,9 @@ Ensures connectors can be mated and unmated within specified force ranges.
 #### Purpose
 Simulates real-world conditions to verify reliability.
 
-#### Test Applications
-- Automotive: 1000+ cycles at specified frequency
-- Aerospace: Extended testing with thermal cycling
-- Industrial: Vibration + environmental stress
+#### Evidence to review
 
-#### Implementation
-- Prototype validation: 100% of samples
-- Ongoing quality: Statistical sampling
-- Process changes: Re-validation required
-
+Compare the fixture, motion profile, duration and post-test checks with the validation plan. Record any intermittent connections and identify the affected circuits.
 ## Visual Inspection
 
 ### Critical Inspection Points
@@ -246,10 +220,6 @@ Maintain records for:
 - Perform periodic audits
 - Continuously improve process
 
-## Conclusion
+## Before releasing the sample
 
-Comprehensive quality testing is non-negotiable for reliable wire harnesses. The investment in proper testing procedures, equipment, and documentation pays dividends through reduced field failures, improved customer satisfaction, and enhanced brand reputation.
-
-Remember: Testing is not just about finding defects—it's about preventing them.
-
-For assistance with implementing or improving your wire harness testing program, contact our quality engineering team.
+Close each discrepancy against the same drawing revision used for inspection. Attach any approved deviation, the revised pin map and the reinspection record to the sample ID. Keep unresolved items open for review.

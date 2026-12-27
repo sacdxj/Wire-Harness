@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://trycay.com',
-  integrations: [tailwind(), sitemap()],
+  integrations: [tailwind(), sitemap({ filter: (url) => !['/admin', '/admin/'].includes(new URL(url).pathname) })],
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp'
