@@ -1,0 +1,29 @@
+---
+interface Props {
+  family: 'jst' | 'molex' | 'leads';
+}
+const { family } = Astro.props;
+const checks = [
+  ['Wire and insulation', 'Give the conductor size in AWG or mm², insulation diameter, color and required wire designation. Include any temperature or material requirements.'],
+  ['Length and tolerance', 'Specify the finished length in mm. Mark the measurement points on the drawing, such as mating face to mating face or contact tip to cut end.'],
+  ['End A and end B', family === 'leads'
+    ? 'List the terminal part number for each crimp. For a free end, give the strip length and say whether it needs tinning.'
+    : 'List the housing, contacts and mating part for each end. Mark pin 1, empty cavities and the viewing direction on the wiring diagram.'],
+  ['Inspection', 'Identify the terminal and wire combination for crimp height and pull force checks. For assembled harnesses, provide the continuity map and any required test records.'],
+];
+---
+<section class="px-5 py-14 bg-bg-secondary border-y border-border">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-xs text-accent-amber tracking-widest uppercase mb-3">Drawing checklist</p>
+    <h2 class="text-3xl font-bold mb-8">Details that affect your quote</h2>
+    <dl class="grid md:grid-cols-2 gap-x-12 gap-y-7">
+      {checks.map(([label, text]) => (
+        <div class="border-t border-slate-700 pt-4">
+          <dt class="text-lg font-bold mb-2">{label}</dt>
+          <dd class="text-slate-300">{text}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-8 text-sm text-text-secondary">If you specify a wire style such as UL1007, UL1015 or UL1061, include the required documentation. Confirm ratings for the selected wire, contact and housing together.</p>
+  </div>
+</section>

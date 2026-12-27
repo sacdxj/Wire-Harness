@@ -1,0 +1,26 @@
+---
+import { quoteOptions } from '../data/quoteOptions';
+
+interface Props {
+  family: keyof typeof quoteOptions;
+}
+const { family } = Astro.props;
+const leads = family === 'leads';
+---
+<aside class="border border-slate-700 bg-bg-primary px-5 md:px-7 py-6">
+  <h2 class="text-xl font-bold mb-1">{leads ? 'Choose how the leads arrive' : 'Start a quote by series'}</h2>
+  <p class="text-sm text-text-secondary mb-5">Select a row to carry that choice into your editable quote request.</p>
+  <div class="divide-y divide-slate-800 border-y border-slate-700">
+    {quoteOptions[family].map(option => (
+      <a href={`/contact/?item=${option.id}#quote`}
+        class="group flex items-center gap-3 min-h-[48px] py-3 text-sm md:text-base hover:bg-accent-cyan/5 focus-visible:outline-accent-cyan">
+        <span class="font-bold flex-1 group-hover:text-accent-cyan">{option.name}</span>
+        <span class="font-mono text-xs md:text-sm text-slate-300">{option.pitch}</span>
+        <span class="text-accent-cyan" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+  <p class="text-sm text-text-secondary mt-5">
+    {leads ? 'A crimped lead can ship loose. If you need terminals inserted, include the cavity numbers.' : 'Unsure of the series? Include a photo of the mating face and the number of positions.'}
+  </p>
+</aside>

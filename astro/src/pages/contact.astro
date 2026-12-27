@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import { quoteOptions } from '../data/quoteOptions';
 
 const breadcrumbItems = [
   { name: 'Home', href: '/' },
@@ -18,8 +19,8 @@ const enableTurnstile = true;
 ---
 
 <MainLayout
-  title="Get a Quote | Wire Harness Manufacturer"
-  description="Request a custom wire harness quote. 24-hour response. ISO 9001 certified factory with JST/Molex/TE compatible solutions."
+  title="Request a Custom Wire Harness Quote"
+  description="Request pricing for custom wire harnesses or pre-crimped leads. Send a drawing, a bill of materials or a description of the connectors, length and quantity."
   image="/images/contact/contact-customer-service.webp"
   keywords="wire harness quote, cable assembly quote, get a quote, contact manufacturer, Trycay"
 >
@@ -27,8 +28,8 @@ const enableTurnstile = true;
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Contact Trycay - Request Wire Assembly Quote",
-    "description": "Get a custom terminal wire assembly quote within 24 hours",
+    "name": "Request a Custom Wire Harness Quote",
+    "description": "Ask Trycay to review your wire harness requirements and provide pricing.",
     "mainEntity": {
       "@type": "Organization",
       "name": "Trycay",
@@ -39,15 +40,13 @@ const enableTurnstile = true;
           "@type": "ContactPoint",
           "contactType": "sales",
           "email": contactEmail,
-          "availableLanguage": ["English", "Chinese"],
-          "contactOption": "TollFree"
+        "availableLanguage": ["English", "Chinese"]
         },
         {
           "@type": "ContactPoint",
           "contactType": "customer service",
           "telephone": contactPhone,
-          "availableLanguage": ["English", "Chinese"],
-          "contactOption": "TollFree"
+        "availableLanguage": ["English", "Chinese"]
         },
         {
           "@type": "ContactPoint",
@@ -76,62 +75,53 @@ const enableTurnstile = true;
 
   <Breadcrumb items={breadcrumbItems} />
 
-  <section class="px-4 py-20 relative overflow-hidden">
-    <!-- Subtle background pattern -->
-    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(circle at 1px 1px, theme('colors.accent-cyan') 1px, transparent 0); background-size: 40px 40px;"></div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Hero Image -->
-      <div class="mb-12 rounded-lg overflow-hidden border border-border shadow-2xl shadow-accent-cyan/10 group">
-        <div class="absolute inset-0 bg-gradient-to-r from-accent-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        <img
-          src="/images/contact/contact-customer-service.webp"
-          alt="Engineering Support Team"
-          class="w-full h-64 object-cover"
-          loading="lazy"
-        />
-      </div>
-
-      <div class="text-center mb-12">
-        <div class="inline-flex items-center gap-3 mb-6">
-          <div class="h-px w-12 bg-gradient-to-r from-transparent via-accent-cyan to-transparent"></div>
-          <span class="font-mono text-xs text-accent-cyan uppercase tracking-[0.2em] font-semibold">Get a Quote</span>
-          <div class="h-px w-12 bg-gradient-to-r from-transparent via-accent-cyan to-transparent"></div>
+  <section class="px-4 py-10 md:py-14">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-14 items-start mb-14">
+        <div>
+          <p class="font-mono text-xs tracking-widest uppercase text-accent-amber mb-4">Engineering inquiries</p>
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-5">Request a Custom Wire Harness Quote</h1>
+          <p class="text-lg text-slate-300">Send the drawing you have, or start with a description of both ends and what they connect to.</p>
+          <div class="mt-7 pl-5 border-l-2 border-accent-cyan">
+            <h2 class="font-bold text-lg">What to include</h2>
+            <ul class="text-slate-300 mt-3 space-y-2 text-sm leading-relaxed">
+              <li><strong>Connections.</strong> Mating part numbers, pin count and a pin-to-pin map.</li>
+              <li><strong>Wire.</strong> Gauge, color, finished length and where you measure it.</li>
+              <li><strong>Order.</strong> Sample count, production quantity and target delivery date.</li>
+            </ul>
+          </div>
+          <details class="border-y border-slate-700 mt-6 py-4">
+            <summary class="cursor-pointer font-semibold text-accent-cyan">No drawing or bill of materials yet?</summary>
+            <p class="mt-3 text-sm text-slate-300">Describe the device and the cable it needs. A photo of each connector next to a ruler can help identify the series. Mark unknown details as “to confirm”.</p>
+            <p class="mt-3 text-sm text-slate-300">If your files need a separate transfer method, <a class="underline text-accent-cyan" href={`mailto:${contactEmail}`}>email the team</a> to arrange it.</p>
+          </details>
         </div>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-gradient-to-r from-text-primary via-text-secondary to-text-secondary bg-clip-text text-transparent">
-          Upload Your Assembly Drawing
-        </h1>
-        <p class="text-lg text-text-secondary max-w-2xl mx-auto">
-          Share your terminal wire assembly specifications. Our engineering team will respond within 24 hours with pricing and lead time.
-        </p>
-
-        <!-- Trust badges -->
-        <div class="flex flex-wrap justify-center gap-6 mt-8">
-          <div class="flex items-center gap-2 text-sm text-text-secondary">
-            <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse"></span>
-            <span>24-Hour Response</span>
-          </div>
-          <div class="flex items-center gap-2 text-sm text-text-secondary">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <span>ISO 9001:2015</span>
-          </div>
-          <div class="flex items-center gap-2 text-sm text-text-secondary">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <span>UL Certified</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Contact Form (Full Width) -->
-      <div class="max-w-4xl mx-auto mb-12">
+        <div id="quote" class="min-w-0 scroll-mt-24">
           <form
             action={`https://formspree.io/f/${formspreeId}`}
             method="POST"
-            class="bg-bg-secondary/80 backdrop-blur border border-border p-8 shadow-lg shadow-accent-cyan/5 hover:shadow-accent-cyan/10 transition-shadow duration-500"
+            enctype="multipart/form-data"
+            class="bg-bg-secondary border border-slate-700 p-4 sm:p-7"
           >
+            <div class="mb-6">
+              <label for="assembly" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">Quote for</label>
+              <select id="assembly" name="assembly" class="w-full bg-bg-tertiary text-text-primary px-3 py-3 border border-slate-600 focus:border-accent-cyan">
+                <option value="">Custom harness / not sure yet</option>
+                <option value="oem">OEM manufacturing</option>
+                <option value="leads">Pre-crimped wire leads</option>
+                <option value="jst">JST-compatible harness</option>
+                <option value="molex">Molex-compatible assembly</option>
+                {Object.entries(quoteOptions).map(([group, options]) => (
+                  <optgroup label={group === 'leads' ? 'Lead configuration' : group === 'jst' ? 'JST series' : 'Molex series'}>
+                    {options.map(option => <option value={option.id}>{group === 'jst' ? 'JST ' : group === 'molex' ? 'Molex ' : ''}{option.name} · {option.pitch}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+              <p class="text-sm text-accent-cyan mt-2" id="quote-help" aria-live="polite">Include any known part numbers. Leave unknown dimensions open for review.</p>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div>
-                <label for="name" class="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+                <label for="name" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
                   Full Name *
                 </label>
                 <input
@@ -139,19 +129,19 @@ const enableTurnstile = true;
                   id="name"
                   name="name"
                   required
-                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-muted focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
+                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-secondary focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
                   placeholder="John Smith"
                 />
               </div>
               <div>
-                <label for="company" class="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+                <label for="company" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
                   Company Name
                 </label>
                 <input
                   type="text"
                   id="company"
                   name="company"
-                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-muted focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
+                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-secondary focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
                   placeholder="ABC Electronics Inc."
                 />
               </div>
@@ -159,7 +149,7 @@ const enableTurnstile = true;
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div>
-                <label for="email" class="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+                <label for="email" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
                   Email Address *
                 </label>
                 <input
@@ -167,39 +157,39 @@ const enableTurnstile = true;
                   id="email"
                   name="email"
                   required
-                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-muted focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
+                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-secondary focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
                   placeholder="john@company.com"
                 />
               </div>
               <div>
-                <label for="phone" class="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+                <label for="phone" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
                   Phone Number
                 </label>
                 <input
                   type="tel"
                   id="phone"
                   name="phone"
-                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-muted focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
+                  class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-secondary focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
                   placeholder="+1 (555) 000-0000"
                 />
               </div>
             </div>
 
             <div class="mb-6">
-              <label for="connector" class="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+              <label for="connector" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
                 Connector Series / Type
               </label>
               <input
                 type="text"
                 id="connector"
                 name="connector"
-                class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-muted focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
+                class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-secondary focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition"
                 placeholder="e.g., JST PH 2.0mm, Custom, Not sure"
               />
             </div>
 
             <div class="mb-6">
-              <label for="quantity" class="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+              <label for="quantity" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
                 Estimated Annual Quantity
               </label>
               <select
@@ -216,49 +206,41 @@ const enableTurnstile = true;
             </div>
 
             <div class="mb-6">
-              <label for="message" class="block font-mono text-xs text-text-muted uppercase tracking-wider mb-2">
+              <label for="message" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
                 Project Specifications *
               </label>
               <textarea
                 id="message"
                 name="message"
-                rows="6"
+                rows="4"
                 required
-                class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-muted focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition resize-none"
-                placeholder="Describe your project requirements including connector types, wire gauges, cable lengths, termination types, and any special requirements..."
+                class="w-full px-4 py-3 bg-bg-tertiary border border-border text-text-primary placeholder:text-text-secondary focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan outline-none transition resize-none"
+                placeholder="Describe end A, end B, wire size and length. Include the quantity for this order and when you need it."
               ></textarea>
             </div>
 
             <div class="mb-6">
-              <label for="files" class="block font-mono text-xs text-accent-amber uppercase tracking-wider mb-2">
-                📎 Upload Assembly Drawing (PDF, DXF, STEP)
+              <label for="files" class="block font-mono text-xs text-slate-300 uppercase tracking-wider mb-2">
+                Drawing, BOM or photo (optional)
               </label>
-              <div class="border-2 border-dashed border-border hover:border-accent-cyan/50 transition-colors p-6 text-center bg-bg-tertiary">
+              <div class="border border-dashed border-slate-600 p-3 sm:p-5 bg-bg-primary">
                 <input
                   type="file"
                   id="files"
                   name="files"
                   multiple
-                  accept=".pdf,.dxf,.dwg,.step,.stp,.iges,.igs,.jpg,.png"
+                  accept=".pdf,.dxf,.dwg,.step,.stp,.iges,.igs,.jpg,.jpeg,.png" aria-describedby="attachment-help"
                   class="w-full text-text-muted file:mr-4 file:py-2 file:px-4 file:rounded-none file:border-0 file:text-sm file:font-mono file:bg-bg-secondary file:text-accent-cyan hover:file:bg-accent-cyan/10 cursor-pointer"
-                  required
                 />
-                <p class="font-mono text-xs text-text-muted mt-3">
-                  Drag & drop or click to upload
-                </p>
-                <p class="font-mono text-xs text-text-muted mt-1">
-                  Accepted: PDF, DXF, DWG, STEP, IGES, JPG, PNG
-                </p>
-                <p class="font-mono text-xs text-accent-amber mt-2">
-                  ⚠️ Maximum file size: 10MB per file
-                </p>
+                <p id="attachment-help" class="text-sm text-text-secondary mt-3">PDF, DXF, DWG, STEP, STP, IGES, IGS, JPG, JPEG or PNG. Up to 10 MB per file. Export spreadsheets to PDF first.</p>
+                <p class="mt-2 text-sm text-text-secondary">If upload fails, send a description without files or <a href={`mailto:${contactEmail}`} class="text-accent-cyan underline">contact us by email</a>.</p>
               </div>
             </div>
 
             <!-- Cloudflare Turnstile CAPTCHA -->
             {enableTurnstile && (
               <div class="mb-6">
-                <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+                <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-size="flexible"></div>
                 <p class="font-mono text-xs text-text-muted mt-2">
                   Protected by Cloudflare Turnstile
                 </p>
@@ -266,8 +248,8 @@ const enableTurnstile = true;
             )}
 
             <!-- File Validation Status -->
-            <div id="file-validation-status" class="mb-4 hidden">
-              <div class="bg-red-500/10 border border-red-500/30 text-red-500 px-4 py-3 text-sm"></div>
+            <div id="file-validation-status" role="status" aria-live="polite" class="mb-4 hidden">
+              <div class="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 text-sm"></div>
             </div>
 
             <button
@@ -275,7 +257,7 @@ const enableTurnstile = true;
               class="w-full px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-green/30"
               id="submit-btn"
             >
-              Send Inquiry
+              Request a Quote
             </button>
           </form>
 
@@ -283,17 +265,17 @@ const enableTurnstile = true;
                Note: Actual file validation happens server-side by Formspree
                This script provides immediate user feedback but can be bypassed
           -->
-          <script define:vars={{ MAX_SIZE: 10 * 1024 * 1024, ALLOWED_TYPES: ['.pdf', '.dxf', '.dwg', '.step', '.stp', '.iges', '.igs', '.jpg', '.png'] }}>
+          <script define:vars={{ MAX_SIZE: 10 * 1024 * 1024, ALLOWED_TYPES: ['.pdf', '.dxf', '.dwg', '.step', '.stp', '.iges', '.igs', '.jpg', '.jpeg', '.png'] }}>
           const fileInput = document.getElementById('files');
-          const submitBtn = document.getElementById('submit-btn');
           const statusDiv = document.getElementById('file-validation-status');
 
           function showStatus(message, isError = true) {
+            statusDiv.setAttribute('role', isError ? 'alert' : 'status');
             statusDiv.classList.remove('hidden');
             const statusBox = statusDiv.querySelector('div');
             statusBox.textContent = message;
             statusBox.className = isError
-              ? 'bg-red-500/10 border border-red-500/30 text-red-500 px-4 py-3 text-sm'
+              ? 'bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 text-sm'
               : 'bg-green-500/10 border border-green-500/30 text-green-500 px-4 py-3 text-sm';
           }
 
@@ -307,7 +289,7 @@ const enableTurnstile = true;
               const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
               return {
                 valid: false,
-                message: `File "${file.name}" (${sizeMB}MB) exceeds 10MB limit. Please compress the file or contact our technical team.`
+                message: `File "${file.name}" (${sizeMB}MB) exceeds 10MB limit. All attachments have been cleared. Choose a smaller file or send the request without it.`
               };
             }
 
@@ -318,7 +300,7 @@ const enableTurnstile = true;
             if (!hasValidExtension) {
               return {
                 valid: false,
-                message: `File "${file.name}" format not supported. Please use: PDF, DXF, DWG, STEP, IGES, JPG, PNG`
+                  message: "Unsupported file type. Choose one of the listed formats. All attachments have been cleared."
               };
             }
 
@@ -338,7 +320,6 @@ const enableTurnstile = true;
               const result = validateFile(file);
               if (!result.valid) {
                 showStatus(result.message, true);
-                submitBtn.disabled = true;
                 fileInput.value = '';
                 return;
               }
@@ -346,13 +327,15 @@ const enableTurnstile = true;
 
             // All files valid
             if (files.length > 0) {
-              showStatus(`✓ ${files.length} file(s) selected, total ${(files.reduce((sum, f) => sum + f.size, 0) / (1024 * 1024)).toFixed(2)}MB`, false);
-              submitBtn.disabled = false;
+              showStatus(`${files.length} file(s) selected, total ${(files.reduce((sum, f) => sum + f.size, 0) / (1024 * 1024)).toFixed(2)} MB`, false);
             }
           });
 
           // Validate again before form submission
-          const form = document.querySelector('form');
+          const form = fileInput.form;
+          form.addEventListener('formdata', (event) => {
+            if (!fileInput.files.length) event.formData.delete('files');
+          });
           form.addEventListener('submit', (e) => {
             // Validate files
             const files = Array.from(fileInput.files);
@@ -367,15 +350,43 @@ const enableTurnstile = true;
             }
 
             // Validate Turnstile (if enabled)
-            const turnstileResponse = document.querySelector('input[name="cf-turnstile-response"]');
-            if (turnstileResponse && (!turnstileResponse.value || turnstileResponse.value === '')) {
+            const turnstileResponse = form.querySelector('input[name="cf-turnstile-response"]');
+            if (form.querySelector('.cf-turnstile') && !turnstileResponse?.value) {
               e.preventDefault();
-              showStatus('Please complete the verification before submitting.', true);
+              showStatus('Complete the verification before submitting. If it does not load, use the email link above.', true);
               return false;
             }
           });
         </script>
-      </form>
+        <script>
+          import { quoteOptions } from '../data/quoteOptions';
+
+          const code = new URLSearchParams(location.search).get('item');
+          const connector = document.querySelector<HTMLInputElement>('#connector');
+          const selection = document.querySelector<HTMLSelectElement>('#assembly');
+          const message = document.querySelector<HTMLTextAreaElement>('#message');
+          const guidance = document.getElementById('quote-help');
+          if (selection && connector && message && guidance) {
+            const general = guidance.textContent;
+            const prompt = message.placeholder;
+            const options = Object.values(quoteOptions).flat();
+            if (code && Array.from(selection.options).some(o => o.value === code)) selection.value = code;
+            let previous = '';
+            const updateSelection = () => {
+              const id = selection.value;
+              const match = options.find(o => o.id === id);
+              const brand = id.startsWith('jst-') ? 'JST' : id.startsWith('molex-') ? 'Molex' : '';
+              const value = brand && match ? `${brand} ${match.name} (${match.pitch})` : '';
+              if (!connector.value || connector.value === previous) connector.value = value;
+              previous = value;
+              guidance.textContent = match?.check || (id === 'oem' ? 'Note the drawing revision, build stage, expected volume and inspection records needed.' : general);
+              message.placeholder = match ? match.check + ' Include length, quantity and delivery date.' : prompt;
+            };
+            updateSelection();
+            selection.addEventListener('change', updateSelection);
+          }
+        </script>
+        </div>
       </div>
 
       <!-- Contact Info Cards -->
@@ -450,7 +461,7 @@ const enableTurnstile = true;
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                 </svg>
               </div>
-              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-accent-green">Why Us</h3>
+              <h3 class="font-semibold text-lg">Quote checklist</h3>
             </div>
             <ul class="space-y-2 text-sm text-text-secondary">
               <li class="flex items-start gap-2">
@@ -459,7 +470,7 @@ const enableTurnstile = true;
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </span>
-                <span>24-Hour Quote Response</span>
+                <span>Connector or mating part</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-accent-green flex-shrink-0 mt-0.5">
@@ -467,7 +478,7 @@ const enableTurnstile = true;
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </span>
-                <span>Engineering Support</span>
+                <span>Wire gauge and length</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-accent-green flex-shrink-0 mt-0.5">
@@ -475,7 +486,7 @@ const enableTurnstile = true;
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </span>
-                <span>Free Design Review</span>
+                <span>Sample and production quantities</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-accent-green flex-shrink-0 mt-0.5">
@@ -483,7 +494,7 @@ const enableTurnstile = true;
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
                 </span>
-                <span>48-Hour Prototypes</span>
+                <span>Requested delivery date</span>
               </li>
             </ul>
           </div>
