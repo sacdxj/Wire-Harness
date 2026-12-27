@@ -250,6 +250,6 @@ For specific assembly requirements or technical support, contact our engineering
 
 ## Additional Resources
 
-- [Technical Resources](/technical-resources) - Reference guides and specifications
-- [Quality Standards](/technical-resources/crimp-quality-standards) - Crimp quality requirements
-- [Wire Gauge Chart](/technical-resources/wire-gauge-chart) - AWG reference table
+- [Technical Resources](/technical-resources/) - Reference guides and specifications
+- [Quality Standards](/technical-resources/crimp-quality-standards/) - Crimp quality requirements
+- [Wire Gauge Chart](/technical-resources/wire-gauge-chart/) - AWG reference table

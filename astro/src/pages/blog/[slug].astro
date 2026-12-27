@@ -16,7 +16,7 @@ const { Content } = await post.render();
 
 const breadcrumbItems = [
   { name: 'Home', href: '/' },
-  { name: 'Blog', href: '/blog' },
+  { name: 'Blog', href: '/blog/' },
   { name: post.data.title, href: `/blog/${post.slug}` }
 ];
 
@@ -134,7 +134,7 @@ const structuredData = {
             Our engineering team is ready to assist with your wire harness requirements.
           </p>
           <a
-            href="/contact"
+            href="/contact/"
             class="inline-block px-8 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bg-primary bg-accent-cyan hover:bg-accent-green transition-all duration-300"
           >
             Get a Quote
